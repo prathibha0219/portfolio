@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prathibha Jegileti — Cloud Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0a;
+    --bg2: #111111;
+    --bg3: #181818;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --text: #f0ede8;
+    --muted: #888580;
+    --accent: #14e6c9;
+    --accent2: #7ec8a4;
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.4rem 4rem;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex; gap: 2.5rem; list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--bg);
+    background: var(--accent);
+    padding: 0.5rem 1.2rem;
+    border-radius: 100px;
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: opacity 0.2s;
+  }
+  .nav-cta:hover { opacity: 0.85; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    gap: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(200,245,90,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(126,200,164,0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-left { position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(200,245,90,0.25);
+    padding: 0.35rem 0.9rem;
+    border-radius: 100px;
+    margin-bottom: 2rem;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+  }
+  h1 .accent { color: var(--accent); }
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 440px;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+  }
+  .hero-actions {
+    display: flex; gap: 1rem; align-items: center;
+  }
+  .btn-primary {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--bg);
+    background: var(--accent);
+    padding: 0.75rem 1.8rem;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .btn-primary:hover { opacity: 0.85; }
+  .btn-outline {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: var(--text);
+    border: 1px solid var(--border2);
+    padding: 0.75rem 1.8rem;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--muted); background: rgba(255,255,255,0.03); }
+
+  /* HERO RIGHT — stats card */
+  .hero-right {
+    position: relative; z-index: 1;
+    display: flex; flex-direction: column; gap: 1.2rem;
+  }
+  .stat-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.4rem 1.8rem;
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    transition: border-color 0.2s;
+  }
+  .stat-card:hover { border-color: var(--border2); }
+  .stat-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .stat-icon.green { background: rgba(200,245,90,0.1); }
+  .stat-icon.teal { background: rgba(126,200,164,0.1); }
+  .stat-icon.blue { background: rgba(100,160,255,0.1); }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .certs-row {
+    display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.4rem;
+  }
+  .cert-pill {
+    font-size: 0.7rem;
+    font-weight: 500;
+    padding: 0.25rem 0.7rem;
+    border-radius: 100px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    letter-spacing: 0.02em;
+  }
+
+  /* SECTION SHARED */
+  section { padding: 6rem 4rem; }
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.7rem;
+  }
+  h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 3rem;
+  }
+
+  /* ABOUT */
+  .about { background: var(--bg2); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .about-text p {
+    color: var(--muted);
+    margin-bottom: 1.2rem;
+    font-size: 1rem;
+  }
+  .about-text p strong { color: var(--text); font-weight: 500; }
+  .skills-list {
+    display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem;
+  }
+  .skill-tag {
+    font-size: 0.8rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 100px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--text);
+    transition: border-color 0.2s;
+  }
+  .skill-tag:hover { border-color: var(--accent); color: var(--accent); }
+  .about-highlights { display: flex; flex-direction: column; gap: 1rem; }
+  .highlight-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.2rem 1.5rem;
+    transition: border-color 0.2s;
+  }
+  .highlight-card:hover { border-color: var(--border2); }
+  .highlight-card h4 {
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+    color: var(--text);
+  }
+  .highlight-card p {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* EXPERIENCE */
+  .experience { background: var(--bg); }
+  .exp-timeline { display: flex; flex-direction: column; gap: 0; }
+  .exp-item {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 3rem;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+  .exp-item:first-child { border-top: 1px solid var(--border); }
+  .exp-meta { padding-top: 4px; }
+  .exp-dates {
+    font-size: 0.78rem;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    margin-bottom: 0.4rem;
+  }
+  .exp-duration {
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+  }
+  .exp-content {}
+  .exp-role {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.2rem;
+  }
+  .exp-company {
+    font-size: 0.85rem;
+    color: var(--accent2);
+    margin-bottom: 1rem;
+    font-weight: 400;
+  }
+  .exp-bullets {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 0.5rem;
+  }
+  .exp-bullets li {
+    font-size: 0.88rem;
+    color: var(--muted);
+    padding-left: 1.1rem;
+    position: relative;
+    line-height: 1.65;
+  }
+  .exp-bullets li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--border2);
+  }
+
+  /* CERTIFICATIONS */
+  .certifications { background: var(--bg2); }
+  .cert-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.2rem;
+  }
+  .cert-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .cert-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .cert-logo {
+    font-size: 1.8rem;
+    margin-bottom: 0.8rem;
+  }
+  .cert-name {
+    font-size: 0.83rem;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.4;
+    margin-bottom: 0.4rem;
+  }
+  .cert-vendor {
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  /* EDUCATION */
+  .education { background: var(--bg); }
+  .edu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+  }
+  .edu-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+  }
+  .edu-degree {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+  .edu-school {
+    font-size: 0.83rem;
+    color: var(--accent2);
+    margin-bottom: 0.6rem;
+  }
+  .edu-period {
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+
+  /* CONTACT */
+  .contact {
+    background: var(--bg2);
+    text-align: center;
+  }
+  .contact h2 { margin-bottom: 1rem; }
+  .contact-sub {
+    color: var(--muted);
+    max-width: 480px;
+    margin: 0 auto 2.5rem;
+  }
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 0.7rem 1.5rem;
+    border-radius: 100px;
+    text-decoration: none;
+    border: 1px solid var(--border2);
+    color: var(--text);
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .contact-link:hover { border-color: var(--accent); color: var(--accent); background: rgba(200,245,90,0.04); }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem 4rem;
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  footer p {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  /* ANIMATIONS */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    animation: fadeUp 0.7s ease forwards;
+  }
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-in:nth-child(1) { animation-delay: 0.1s; }
+  .fade-in:nth-child(2) { animation-delay: 0.2s; }
+  .fade-in:nth-child(3) { animation-delay: 0.3s; }
+  .fade-in:nth-child(4) { animation-delay: 0.4s; }
+
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; }
+    .hero-right { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .about-grid, .edu-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">PJ</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:prathibhaj2001@gmail.com" class="nav-cta">Get in Touch</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <h1 class="fade-in">Prathibha<br><span class="accent">Jegileti</span></h1>
+    <p class="hero-desc fade-in">Cloud Solutions &amp; Presales Engineer — architecting multi-cloud strategies across AWS, Azure &amp; GCP for 2.5+ years.</p>
+    <div class="hero-actions fade-in">
+      <a href="mailto:prathibhaj2001@gmail.com" class="btn-primary">Say Hello</a>
+      <a href="#experience" class="btn-outline">View Work</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stat-card fade-in">
+      <div class="stat-icon green">☁️</div>
+      <div>
+        <div class="stat-num">2.5+</div>
+        <div class="stat-label">Years Cloud Presales Experience</div>
+      </div>
+    </div>
+    <div class="stat-card fade-in">
+      <div class="stat-icon teal">🏅</div>
+      <div>
+        <div class="stat-num">5</div>
+        <div class="stat-label">Cloud Certifications (AWS, Azure, GCP)</div>
+        <div class="certs-row">
+          <span class="cert-pill">AWS CCP</span>
+          <span class="cert-pill">Azure AI</span>
+          <span class="cert-pill">Azure Data</span>
+          <span class="cert-pill">GCP ACE</span>
+          <span class="cert-pill">SC-900</span>
+        </div>
+      </div>
+    </div>
+    <div class="stat-card fade-in">
+      <div class="stat-icon blue">🌐</div>
+      <div>
+        <div class="stat-num">3</div>
+        <div class="stat-label">Major Cloud Platforms — AWS · Azure · GCP</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <p class="section-label">About</p>
+  <h2>Presales meets<br>Architecture</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a <strong>Cloud Solutions &amp; Presales Engineer</strong>, with a knack for translating complex technical architectures into compelling business proposals.</p>
+      <p>Over the past 2.5 years at Kaar Technologies,Chennai, I've led RFP/RFI cycles, built multi-cloud solutions, and worked closely with OEM partners at <strong>AWS, Microsoft, and Google Cloud</strong> to craft offerings that are both technically sound and commercially viable.</p>
+      <p>I love the intersection of <strong>strategy and engineering</strong> — helping clients see the path from challenge to solution through clear, well-designed architectures.</p>
+      <div class="skills-list">
+        <span class="skill-tag">Cloud Presales</span>
+        <span class="skill-tag">Solution Architecture</span>
+        <span class="skill-tag">RFP / RFI</span>
+        <span class="skill-tag">AWS</span>
+        <span class="skill-tag">Azure</span>
+        <span class="skill-tag">GCP</span>
+        <span class="skill-tag">OEM Partnerships</span>
+        <span class="skill-tag">Technical Proposals</span>
+        <span class="skill-tag">Client Engagement</span>
+      </div>
+    </div>
+    <div class="about-highlights">
+      <div class="highlight-card">
+        <h4>Multi-Cloud Architecture</h4>
+        <p>Designing scalable, cost-optimised solutions spanning AWS, Azure, and GCP — tailored to each client's unique infrastructure and compliance needs.</p>
+      </div>
+      <div class="highlight-card">
+        <h4>Presales &amp; Deal Strategy</h4>
+        <p>End-to-end RFP/RFI ownership — from requirement gathering and stakeholder discussions to final technical and commercial proposal delivery.</p>
+      </div>
+      <div class="highlight-card">
+        <h4>OEM Partner Collaboration</h4>
+        <p>Working alongside AWS, Microsoft, and GCP partner ecosystems to strengthen deal outcomes and co-develop solution offerings.</p>
+      </div>
+      <div class="highlight-card">
+        <h4>Published Researcher</h4>
+        <p>Co-authored a survey on fraudulent transaction detection, combining data science with real-world financial security challenges.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <p class="section-label">Experience</p>
+  <h2>Career Timeline</h2>
+  <div class="exp-timeline">
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-dates">Jan 2023 — Jul 2025</div>
+        <div class="exp-duration">2 yr 7 months</div>
+      </div>
+      <div class="exp-content">
+        <div class="exp-role">Associate Cloud Engineer</div>
+        <div class="exp-company">Kaar Tech · Chennai</div>
+        <ul class="exp-bullets">
+          <li>Led solution architecture and design across AWS, Azure, and GCP, aligning technical approaches with client business objectives</li>
+          <li>Supported presales engagements including discovery sessions, requirement gathering, and comprehensive RFP/RFI inputs</li>
+          <li>Developed technical and commercial proposals with a focus on scalable, cost-effective cloud solutioning</li>
+          <li>Partnered with OEM ecosystems (AWS, Microsoft, GCP) and cross-functional teams to refine presales strategies</li>
+          <li>Led solution demos and presentations that drove effective client communication and deal progression</li>
+        </ul>
+      </div>
+    </div>
+
+ <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-dates">Oct 2022 — Dec 2022</div>
+        <div class="exp-duration">3 months</div>
+      </div>
+      <div class="exp-content">
+        <div class="exp-role">Intern — Digiverz Consultant</div>
+        <div class="exp-company">Kaar Tech · Chennai<</div>
+        <ul class="exp-bullets">
+          <li>Hands-on development with Python, React, and MongoDB across application development and data workflows</li>
+          <li>Gained exposure to data engineering and analysis through project-based learning</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="exp-dates">Apr 2022 — Sep 2022</div>
+        <div class="exp-duration">6 months</div>
+      </div>
+      <div class="exp-content">
+        <div class="exp-role">Full Stack Techno-Functional Consultant</div>
+        <div class="exp-company">Kaar Tech · Chennai</div>
+        <ul class="exp-bullets">
+          <li>Built SAP-integrated web applications using Angular and SAPUI5 across multiple enterprise modules</li>
+          <li>Developed backend solutions using ABAP and SQL; implemented SAP PI/PO integrations</li>
+        </ul>
+      </div>
+    </div>
+
+   
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="certifications" id="certifications">
+  <p class="section-label">Certifications</p>
+  <h2>Cloud Credentials</h2>
+  <div class="cert-grid">
+    <div class="cert-card">
+      <div class="cert-logo">☁️</div>
+      <div class="cert-name">Amazon Web Services Cloud Practitioner</div>
+      <div class="cert-vendor">Amazon Web Services</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-logo">🔷</div>
+      <div class="cert-name">Azure AI Fundamentals</div>
+      <div class="cert-vendor">Microsoft · AI-900</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-logo">🔷</div>
+      <div class="cert-name">Azure Data Fundamentals</div>
+      <div class="cert-vendor">Microsoft · DP-900</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-logo">🛡️</div>
+      <div class="cert-name">Security, Compliance &amp; Identity Fundamentals</div>
+      <div class="cert-vendor">Microsoft · SC-900</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-logo">🌐</div>
+      <div class="cert-name">Associate Cloud Engineer</div>
+      <div class="cert-vendor">Google Cloud Platform</div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="education" id="education">
+  <p class="section-label">Education</p>
+  <h2>Academic Background</h2>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-degree">B.E. Computer Science</div>
+      <div class="edu-school">Cambridge Institute of Technology</div>
+      <div class="edu-period">Aug 2018 — Jul 2022</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-degree">Intermediate — MPC</div>
+      <div class="edu-school">Sri Chaitanya College of Education</div>
+      <div class="edu-period">Apr 2016 — Apr 2018</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <p class="section-label">Contact</p>
+  <h2>Let's Connect</h2>
+  <p class="contact-sub">Open to new roles in Cloud Presales, Solutions Engineering, and Strategic Alliances. Let's explore how I can contribute to your team.</p>
+  <div class="contact-links">
+    <a href="mailto:prathibhaj2001@gmail.com" class="contact-link">
+      <span>✉</span> prathibhaj2001@gmail.com
+    </a>
+    <a href="https://www.linkedin.com/in/prathibhajegileti" target="_blank" class="contact-link">
+      <span>in</span> LinkedIn Profile
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Prathibha Jegileti</p>
+  <p>Cloud Solutions · Presales · Strategic Alliances</p>
+</footer>
+
+</body>
+</html>
